@@ -1,8 +1,8 @@
-# Clash Royale v1.0.0 Server
+# Clash of Clans v1.70 Server
 *Disclaimer: AI was used to create this repo. Mostly the reason why I'm making this open source*
 
-A game server for the original Clash Royale v1.0.0 client, for Windows and Linux. It runs the game library's own logic
-(messages, home simulation, commands, checksums, battles) under the ClashRoyaleHLE emulator core, so it behaves
+A game server for the original Clash of Clans v1.70 client, for Windows and Linux. It runs the game library's own logic
+(messages, commands, battles) under the ClashofClansHLE emulator core, so it behaves
 exactly as the client expects.
 
 > This is an unofficial, non-commercial preservation project, not affiliated with or endorsed by Supercell.
@@ -24,11 +24,10 @@ The server listens on port 9339 (the game) and 9340 (content updates), for this 
 
 ## Features
 
-- New accounts (level 1, Arena 1, tutorial skipped), home, chests and the daily shop
-- Clans: chat, roles, card requests and donations, join requests, clan mail, search, friendly battles
-- NPC and PvP battles simulated on the server, with desync correction and rejoining after a disconnect
-- PvP battles over UDP, as the original game does them (falling back to TCP when UDP cannot get through)
-- Battle results, emotes, battle log and replays
+- New accounts (level 1, tutorial skipped)
+- Clans: chat, roles, join requests, clan mail, search
+- Battles simulated on the server
+- Battle results and battle log
 - Player and clan leaderboards
 - Content updates
 
@@ -44,7 +43,7 @@ from the content server (port 9340), then reload.
 ## Linux
 
 The server needs no graphics or extra libraries: it runs headless (over SSH, or as a service), and Ctrl+C or SIGTERM
-stops it cleanly. The included `bin/ClashRoyaleServer` is statically linked, so it runs as it is on any 64-bit x86
+stops it cleanly. The included `bin/ClashofClansServer` is statically linked, so it runs as it is on any 64-bit x86
 Linux. `./build_server.sh` recompiles it from `source/`; this needs GCC 13 or newer, CMake and make, and prints the
 install command when something is missing.
 
@@ -52,7 +51,7 @@ install command when something is missing.
 
 All saved state is in `server-data/`:
 
-- `server.db`: one SQLite database with the accounts, clans, clan chat, battle logs and replays (plus `-wal` and
+- `server.db`: one SQLite database with the accounts, clans, clan chat, battle logs (plus `-wal` and
   `-shm` files while the server runs). Any SQLite tool, for example DB Browser for SQLite, opens it.
 - `content/`: the content patches.
 - `import/new-account.ownhome`: the template every new account starts from. Keep it.
@@ -69,7 +68,7 @@ deeply nested folders because of the Windows path length limit.
 
 | Folder | Contents |
 | --- | --- |
-| `bin/` | `ClashRoyaleServer.exe` (Windows) and `ClashRoyaleServer` (Linux) |
+| `bin/` | `ClashofClansServer.exe` (Windows) and `ClashofClansServer` (Linux) |
 | `game/` | The original game: `library` (the iOS executable, whose logic the server runs) and `res/` (its game files, also the master assets for content updates) |
 | `server-data/` | Saved state (see [Data](#data)) |
 | `source/` | The source code: `server/` (the server), `src/` (the emulator core it runs the game library on), `external/` (dynarmic, Boost headers, stb, SQLite, all compiled in) and `CMakeLists.txt` |
